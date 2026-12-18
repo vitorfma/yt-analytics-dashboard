@@ -50,10 +50,15 @@ def add_metrics(df):
 
 if __name__ == "__main__":
     df = add_metrics(load_latest_stats())
+    df = df[df["duration_seconds"] > 0]
 
     columns = ["title", "duration_seconds", "view_count", "engagement_rate", "views_per_day"]
     print(df[columns].head(10))
 
     print()
-    print("Average views by weekday:")
-    print(df.groupby("weekday")["view_count"].mean().round(0).sort_values(ascending=False))
+    print("Median views by weekday:")
+    print(df.groupby("weekday")["view_count"].median().sort_values(ascending=False))
+
+    print()
+    print("Median views per day, shorts vs long videos:")
+    print(df.groupby("is_short")["views_per_day"].median().round(1))
