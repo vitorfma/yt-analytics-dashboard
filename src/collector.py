@@ -3,6 +3,8 @@ import os
 from dotenv import load_dotenv
 from googleapiclient.discovery import build
 
+from database import create_tables, get_connection, save_videos
+
 load_dotenv()
 API_KEY = os.getenv("YOUTUBE_API_KEY")
 
@@ -73,5 +75,10 @@ if __name__ == "__main__":
     print("Videos found:", len(video_ids))
 
     videos = get_video_details(video_ids)
-    for video in videos[:5]:
-        print(video["published_at"][:10], "|", video["view_count"], "views |", video["title"])
+
+    connection = get_connection()
+    create_tables(connection)
+    save_videos(connection, videos)
+    connection.close()
+
+    print("Saved", len(videos), "videos to the database")
