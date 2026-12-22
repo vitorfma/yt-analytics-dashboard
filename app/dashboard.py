@@ -5,6 +5,7 @@ import streamlit as st
 
 sys.path.append(str(Path(__file__).resolve().parent.parent / "src"))
 
+from database import DB_PATH
 from transform import add_metrics, load_latest_stats
 
 st.set_page_config(page_title="YouTube Analytics Dashboard", layout="wide")
@@ -30,6 +31,9 @@ df = load_data()
 
 st.title("YouTube Analytics Dashboard")
 st.caption("Channel: @pitoexc | Data collected with the YouTube Data API")
+
+if not DB_PATH.exists():
+    st.info("Showing a demo snapshot of the channel data.")
 
 # Sidebar filters
 st.sidebar.header("Filters")

@@ -2,7 +2,9 @@ import re
 
 import pandas as pd
 
-from database import get_connection
+from database import BASE_DIR, DB_PATH, get_connection
+
+DEMO_DATA_PATH = BASE_DIR / "demo_data" / "videos.csv"
 
 
 def parse_duration(iso_duration):
@@ -14,6 +16,9 @@ def parse_duration(iso_duration):
 
 
 def load_latest_stats():
+    if not DB_PATH.exists():
+        return pd.read_csv(DEMO_DATA_PATH)
+
     query = """
         SELECT v.video_id, v.title, v.published_at, v.duration,
                s.view_count, s.like_count, s.comment_count, s.collected_at
